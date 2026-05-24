@@ -1,0 +1,83 @@
+{
+  "scenario_id": "cambodia_expat",
+  "title": "Cambodia Expat Discovery",
+  "description": "Discover relocation and lifestyle insights from top Cambodia expat YouTube channels.",
+  "steps": [
+    {
+      "step": 0,
+      "suggested_prompt": "Find recent videos about expat life in Cambodia",
+      "assistant_summary": "I'll scan expat channels for recent Cambodia content and download the top matches.",
+      "plan_preview": [
+        {"step": 0, "tool": "searchChannel", "command_str": "app.py --update --channel UCExpEsc001 --search \"expat Cambodia 2026\" --yes"},
+        {"step": 1, "tool": "searchChannel", "command_str": "app.py --update --channel UCKhmerLT002 --search \"expat Cambodia 2026\" --yes"}
+      ],
+      "job_logs": [
+        {"delay_ms": 200,  "stream": "system", "line": "[demo] Starting Cambodia expat discovery..."},
+        {"delay_ms": 600,  "stream": "stdout", "line": "[INFO] Scanning: Expat Escape Cambodia (UCExpEsc001)"},
+        {"delay_ms": 1000, "stream": "stdout", "line": "[INFO] 47 videos found in channel"},
+        {"delay_ms": 1300, "stream": "stdout", "line": "[INFO] Filtering by search: 14 match 'expat Cambodia 2026'"},
+        {"delay_ms": 1700, "stream": "stdout", "line": "[download] 38.4% of 284.1MiB at 3.2MiB/s ETA 01:22"},
+        {"delay_ms": 2100, "stream": "stdout", "line": "[download] 71.2% of 284.1MiB at 3.1MiB/s ETA 00:44"},
+        {"delay_ms": 2500, "stream": "stdout", "line": "[download] 100% of 284.1MiB"},
+        {"delay_ms": 2700, "stream": "stdout", "line": "[INFO] Saved: Living in Phnom Penh in 2026 — Honest Numbers"},
+        {"delay_ms": 3000, "stream": "stdout", "line": "[download] 22.1% of 198.4MiB at 2.8MiB/s ETA 01:45"},
+        {"delay_ms": 3400, "stream": "stdout", "line": "[download] 65.8% of 198.4MiB at 2.9MiB/s ETA 00:58"},
+        {"delay_ms": 3800, "stream": "stdout", "line": "[download] 100% of 198.4MiB"},
+        {"delay_ms": 4000, "stream": "stdout", "line": "[INFO] Saved: Monthly Budget Reality Check — $1500 in Phnom Penh"},
+        {"delay_ms": 4200, "stream": "stdout", "line": "[INFO] Scanning: Khmer Living Today (UCKhmerLT002)"},
+        {"delay_ms": 4600, "stream": "stdout", "line": "[INFO] 31 videos found, 9 match criteria"},
+        {"delay_ms": 5000, "stream": "stdout", "line": "[download] 100% of 156.2MiB"},
+        {"delay_ms": 5200, "stream": "stdout", "line": "[INFO] Saved: Is Toul Kork the New BKK1?"},
+        {"delay_ms": 5400, "stream": "stdout", "line": "[download] 100% of 201.7MiB"},
+        {"delay_ms": 5600, "stream": "stdout", "line": "[INFO] Saved: E-Visa Changes 2026 — What Expats Need to Know"},
+        {"delay_ms": 5900, "stream": "stdout", "line": "[INFO] 6 videos downloaded across 2 channels"}
+      ],
+      "job_duration_ms": 6200,
+      "assistant_reply": "Found 23 recent videos across 4 Cambodia expat channels. Downloaded 6 for analysis.\n\nTop themes emerging:\n• Rental cost pressure in BKK1 and riverside districts\n• E-visa policy uncertainty for long-stay residents\n• Toul Kork gaining popularity as expats leave BKK1\n• $1,200–$1,800/month budget still viable outside city centre\n\nReady to extract signals from the transcripts?"
+    },
+    {
+      "step": 1,
+      "suggested_prompt": "Extract signals from these videos",
+      "assistant_summary": "I'll transcribe all 6 videos and run AI signal extraction on each transcript.",
+      "plan_preview": [
+        {"step": 0, "tool": "batchTranscribeChannel", "command_str": "app.py --batch-transcript UCExpEsc001 --source asr"},
+        {"step": 1, "tool": "extractSignals",          "command_str": "app.py --extract-signals UCExpEsc001"}
+      ],
+      "job_logs": [
+        {"delay_ms": 200,  "stream": "system", "line": "[demo] Starting transcript and signal extraction..."},
+        {"delay_ms": 600,  "stream": "stdout", "line": "[INFO] Transcribing: Living in Phnom Penh in 2026 (demoABC1)"},
+        {"delay_ms": 1200, "stream": "stdout", "line": "[ASR] Whisper model: base.en  |  audio: 24m 38s"},
+        {"delay_ms": 2000, "stream": "stdout", "line": "[ASR] Transcribed 8,432 tokens in 38.2s"},
+        {"delay_ms": 2300, "stream": "stdout", "line": "[INFO] Saved: transcript.txt"},
+        {"delay_ms": 2600, "stream": "stdout", "line": "[INFO] Extracting signals: demoABC1"},
+        {"delay_ms": 3300, "stream": "stdout", "line": "[SIGNAL] 4 predictions  2 warnings  3 insights"},
+        {"delay_ms": 3600, "stream": "stdout", "line": "[INFO] Transcribing: Is Toul Kork the New BKK1? (demoXYZ2)"},
+        {"delay_ms": 4300, "stream": "stdout", "line": "[ASR] Transcribed 6,891 tokens in 31.4s"},
+        {"delay_ms": 4600, "stream": "stdout", "line": "[INFO] Extracting signals: demoXYZ2"},
+        {"delay_ms": 5200, "stream": "stdout", "line": "[SIGNAL] 3 predictions  1 warning  5 insights"},
+        {"delay_ms": 5500, "stream": "stdout", "line": "[INFO] Transcribing remaining 4 videos..."},
+        {"delay_ms": 7000, "stream": "stdout", "line": "[SIGNAL] Batch complete"},
+        {"delay_ms": 7200, "stream": "stdout", "line": "[INFO] Total: 18 signals across 6 videos"}
+      ],
+      "job_duration_ms": 7500,
+      "assistant_reply": "Signal extraction complete — 18 structured signals across 6 videos.\n\n📈 PREDICTION  —  \"BKK1 rental prices will rise 15–20% by Q4 2026 as demand outpaces supply\"  (2 sources)\n\n⚠️  WARNING  —  \"E-visa long-stay policy under review; decision expected Q3 2026\"  (3 sources)\n\n💡 INSIGHT  —  \"Toul Kork now offers comparable amenities to BKK1 at 30–40% lower rent\"  (4 sources)\n\n💡 INSIGHT  —  \"$1,200/mo budget viable in BKK2 or Toul Kork; $1,800 needed for BKK1 comfort\"  (5 sources)\n\n📈 PREDICTION  —  \"Siem Reap expat community to grow 25%+ through 2026\"  (2 sources)\n\nWould you like a summary dashboard?"
+    },
+    {
+      "step": 2,
+      "suggested_prompt": "Give me a summary dashboard of the key insights",
+      "assistant_summary": "Aggregating signals and generating the insight dashboard.",
+      "plan_preview": [
+        {"step": 0, "tool": "extractSignals", "command_str": "app.py --dashboard UCExpEsc001 --format markdown"}
+      ],
+      "job_logs": [
+        {"delay_ms": 300,  "stream": "system", "line": "[demo] Generating insight dashboard..."},
+        {"delay_ms": 800,  "stream": "stdout", "line": "[INFO] Aggregating 18 signals across 6 videos"},
+        {"delay_ms": 1300, "stream": "stdout", "line": "[INFO] Grouping by theme: rent · visa · lifestyle · investment"},
+        {"delay_ms": 1800, "stream": "stdout", "line": "[INFO] Confidence scoring: 4 high  9 medium  5 low"},
+        {"delay_ms": 2300, "stream": "stdout", "line": "[INFO] Dashboard ready"}
+      ],
+      "job_duration_ms": 2600,
+      "assistant_reply": "Cambodia Expat Intelligence Dashboard — May 2026\n\n🏠 HOUSING\nRent Pressure: HIGH — BKK1 rising fast, Toul Kork emerging\nBest Value Now: Toul Kork ($600–900/mo 2BR)  ·  BKK2 ($500–750/mo)\nAvoid: Riverside premium zones — 20–30% overpriced vs. amenities\n\n🛂 VISA & LEGAL\nStability: MODERATE RISK\nAction Required: Monitor Q3 2026 policy announcement\nExpected change: Proof-of-income threshold increasing\n\n💰 BUDGET GUIDE\nMinimum comfortable:  $1,200/mo  (Toul Kork / BKK2)\nMid-range:            $1,800/mo  (BKK1 adjacency)\nFull BKK1 lifestyle:  $2,400–2,800/mo\n\n📍 NEIGHBOURHOOD WATCH\n↑ Rising:  Toul Kork · Sen Sok corridor\n→ Stable:  BKK2 · Daun Penh (local pricing)\n↓ Cooling: BKK1 premium · Riverside (overvalued)\n\n🎯 RECOMMENDATION\nNew arrivals: Start in Toul Kork. Negotiate a 12-month lease before Q3 visa-policy clarity."
+    }
+  ]
+}
