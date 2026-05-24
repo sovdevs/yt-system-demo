@@ -3,7 +3,6 @@ __pycache__/
 .venv/
 .env
 node_modules/
-backend/static/
 dist/
 *.egg-info/
 .DS_Store

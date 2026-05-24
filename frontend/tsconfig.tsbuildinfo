@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/api/democlient.ts","./src/components/demochatpanel.tsx","./src/components/demojobpanel.tsx","./src/components/demoscenariopicker.tsx"],"version":"6.0.3"}
